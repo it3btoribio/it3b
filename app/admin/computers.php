@@ -36,10 +36,9 @@ if (isset($_POST['update_computer'])) {
 
     try {
 
-        if (!in_array($status, ['available', 'unavailable'], true)) {
-            throw new Exception("Invalid computer status.");
-        }
-
+        if (!in_array($status, ['available', 'unavailable', 'maintenance'], true)) {
+    throw new Exception("Invalid computer status.");
+}
         $pdo->beginTransaction();
 
         // LOCK COMPUTER RECORD
@@ -124,6 +123,23 @@ $computers = $pdo->query(
     ORDER BY computer_id ASC"
 )->fetchAll();
 
+if (isset($_POST['maintenance'])) {
+
+    $computerId = $_POST['computer_id'];
+
+    $stmt = $pdo->prepare(
+        "UPDATE computers
+        SET computer_status = 'maintenance'
+        WHERE computer_id = ?
+        AND computer_status = 'available'"
+    );
+
+    $stmt->execute([$computerId]);
+
+    header("Location: computers.php");
+    exit;
+}
+
 ?>
 
 <!DOCTYPE html>
@@ -203,6 +219,7 @@ $computers = $pdo->query(
                         </option>
 
                     </select>
+                    
 
                     <button type="submit" name="update_computer">
                         Update
