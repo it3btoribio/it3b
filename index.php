@@ -66,6 +66,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
+<h1>Computer Shop By The Team</h1>
+<hr>
+
+<h1>Login </h1>
+ 
+
 <body>
     <form method="POST">
         <label>Username or Email</label>
