@@ -206,19 +206,25 @@ if (isset($_POST['maintenance'])) {
 
                     <select name="computer_status">
 
-                        <option value="available"
-                            <?= $computer['computer_status'] === 'available'
-                                ? 'selected' : '' ?>>
-                            Available
-                        </option>
+    <option value="available"
+        <?= $computer['computer_status'] === 'available'
+            ? 'selected' : '' ?>>
+        Available
+    </option>
 
-                        <option value="unavailable"
-                            <?= $computer['computer_status'] === 'unavailable'
-                                ? 'selected' : '' ?>>
-                            Unavailable
-                        </option>
+    <option value="unavailable"
+        <?= $computer['computer_status'] === 'unavailable'
+            ? 'selected' : '' ?>>
+        Unavailable
+    </option>
 
-                    </select>
+    <option value="maintenance"
+        <?= $computer['computer_status'] === 'maintenance'
+            ? 'selected' : '' ?>>
+        Maintenance
+    </option>
+
+</select>
                     
 
                     <button type="submit" name="update_computer">
