@@ -43,6 +43,11 @@ $unavailableComputers = $pdo->query(
     WHERE computer_status = 'unavailable'"
 )->fetchColumn();
 
+$maintenanceComputers = $pdo->query(
+    "SELECT COUNT(*) FROM computers
+    WHERE computer_status = 'maintenance'"
+)->fetchColumn();
+
 $activeTransactions = $pdo->query(
     "SELECT COUNT(*) FROM transactions
     WHERE transaction_status = 'active'"
@@ -140,6 +145,8 @@ $payments = $pdo->query(
     <p>Available Computers: <?= $availableComputers ?></p>
 
     <p>Unavailable Computers: <?= $unavailableComputers ?></p>
+
+    <p>Maintenance Computers: <?= $maintenanceComputers ?></p>
 
     <p>Active Transactions: <?= $activeTransactions ?></p>
 
