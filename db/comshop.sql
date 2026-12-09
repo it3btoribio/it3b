@@ -412,3 +412,11 @@ JOIN computers pc
 WHERE t.transaction_status = 'completed'
 AND t.transaction_amount IS NOT NULL
 ORDER BY t.transaction_id DESC;
+
+-- Added Maintenance Queries
+
+ALTER TABLE computers
+MODIFY computer_status
+ENUM('available', 'unavailable', 'maintenance')
+DEFAULT 'available';
+
