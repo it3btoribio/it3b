@@ -123,22 +123,7 @@ $computers = $pdo->query(
     ORDER BY computer_id ASC"
 )->fetchAll();
 
-if (isset($_POST['maintenance'])) {
 
-    $computerId = $_POST['computer_id'];
-
-    $stmt = $pdo->prepare(
-        "UPDATE computers
-        SET computer_status = 'maintenance'
-        WHERE computer_id = ?
-        AND computer_status = 'available'"
-    );
-
-    $stmt->execute([$computerId]);
-
-    header("Location: computers.php");
-    exit;
-}
 
 ?>
 
