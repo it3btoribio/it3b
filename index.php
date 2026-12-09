@@ -62,34 +62,55 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'){
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+    <style>
+    .login-container{
+        width:300px;
+        margin:30px auto;
+        text-align:center;
+    }
+
+    .login-container input{
+        width:100%;
+        padding:8px;
+        box-sizing:border-box;
+    }
+
+    .login-container button{
+        padding:8px 20px;
+    }
+</style>
 </head>
 <h1>Computer Shop By The Team</h1>
 <hr>
 
-<h1>Login </h1>
- 
+<div class="login-container">
 
-<body>
+    <h1>Login</h1>
+
     <form method="POST">
-        <label>Username or Email</label>
-        <input type="text"
-            name="login"
-            required>
+
+        <label>Username</label>
         <br>
-        <br>
+        <input type="text" name="login" required>
+
+        <br><br>
+
         <label>Password</label>
-        <input type="password"
-            name="password"
-            required>
         <br>
-        <br>
+        <input type="password" name="password" required>
+
+        <br><br>
+
         <button type="submit">Sign In</button>
-        
-        
+
     </form>
+
+</div>
     <?php if ($error !== ''): ?>
     <p>
         <?= htmlspecialchars($error) ?>
