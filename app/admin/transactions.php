@@ -31,8 +31,9 @@ $transactions = $pdo->query(
     JOIN computers pc
         ON t.computer_id = pc.computer_id
     ORDER BY t.transaction_start DESC"
-)->fetchAll();
-
+    )->fetchAll();
+    
+    
 ?>
 
 
@@ -47,6 +48,10 @@ $transactions = $pdo->query(
     <?php include '../../includes/navbar.php'; ?>
 
     <h1>All Transactions</h1>
+
+    <a href="export.php">Export CSV</a>
+
+    <hr>
 
     <table border="1" cellpadding="10">
 
